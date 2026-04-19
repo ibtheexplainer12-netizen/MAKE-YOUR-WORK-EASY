@@ -1,23 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Mina:wght@400;700&display=swap');
-@import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
-@theme {
-  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Hind Siliguri", ui-serif, Georgia, serif;
-  --font-noto: "Noto Sans Bengali", sans-serif;
-  --font-tiro: "Tiro Bangla", serif;
-  --font-mina: "Mina", sans-serif;
-  --color-brand-bg: #0B0F1A;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-hover: #3b82f6;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   body {
     @apply antialiased text-slate-200 bg-brand-bg;
   }
 }
+
+/* Custom fonts for selection */
+.font-noto { font-family: "Noto Sans Bengali", sans-serif; }
+.font-tiro { font-family: "Tiro Bangla", serif; }
+.font-mina { font-family: "Mina", sans-serif; }
 
 @media print {
   /* Hide UI elements */
@@ -72,4 +69,11 @@
   .space-y-6 {
     page-break-inside: avoid;
   }
+}
+
+/* Fix for PDF generator specific tweaks */
+.pdf-rendering {
+    padding: 10mm !important;
+    border: none !important;
+    box-shadow: none !important;
 }
