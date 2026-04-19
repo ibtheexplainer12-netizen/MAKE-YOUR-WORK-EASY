@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Mina:wght@400;700&display=swap');
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Hind Siliguri", ui-serif, Georgia, serif;
+  --font-noto: "Noto Sans Bengali", sans-serif;
+  --font-tiro: "Tiro Bangla", serif;
+  --font-mina: "Mina", sans-serif;
+  --color-brand-bg: #0B0F1A;
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-hover: #3b82f6;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-slate-200 bg-brand-bg;
+  }
+}
+
+@media print {
+  /* Hide UI elements */
+  nav, header, footer, .sidebar-controls, button, .flex.items-center.justify-center.gap-2.mb-8 {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Reset layout constraints */
+  .fixed, .absolute, .sticky, .backdrop-blur-md, .shadow-2xl, .bg-slate-900\/50 {
+    position: static !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Target the paper specifically */
+  #question-paper {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    min-height: auto !important;
+  }
+
+  /* Keep Bengali text black */
+  #question-paper * {
+    color: black !important;
+  }
+
+  /* Page break rules for questions */
+  .space-y-6 {
+    page-break-inside: avoid;
+  }
+}
